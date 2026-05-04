@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JemLabs — AI Operating Systems for Businesses</title>
+  <meta name="description" content="We identify where your business is losing time, leads, and revenue — then build the AI systems that recover it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:            #F8F5F0;
+      --bg-warm:       #F3EFE8;
+      --surface:       #EDE9E2;
+      --surface-hover: #E5E1D9;
+      --ink:           #1A1814;
+      --ink-2:         #3D3A34;
+      --ink-3:         #706D64;
+      --ink-4:         #9E9B94;
+      --border:        #DDD9D0;
+      --accent:        #B35428;
+      --accent-hover:  #9D4920;
+      --cta-bg:        #1A1814;
+      --serif:         'DM Serif Display', Georgia, serif;
+      --sans:          'Inter', system-ui, -apple-system, sans-serif;
+      --max-w:         1200px;
+      --section-v:     120px;
+      --r:             10px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── UTILITIES ─────────────────── */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 48px; }
+    hr.divider  { border: none; border-top: 1px solid var(--border); }
+
+    .overline {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.10em; text-transform: uppercase;
+      color: var(--ink-4); margin-bottom: 20px;
+    }
+    .overline::before {
+      content: ''; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--accent); flex-shrink: 0;
+    }
+
+    .section-h2 {
+      font-family: var(--serif);
+      font-size: clamp(34px, 4vw, 52px);
+      font-weight: 400; line-height: 1.08; letter-spacing: -0.025em; color: var(--ink);
+    }
+    .section-h2 em { font-style: italic; color: var(--ink-2); }
+    .section-h2--xl { font-size: clamp(40px, 5vw, 62px); }
+
+    .section-sub {
+      font-size: 16px; line-height: 1.7; color: var(--ink-3);
+      margin-top: 18px; max-width: 440px;
+    }
+
+    /* ── BUTTONS ─────────────────── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; background: var(--accent); color: #fff;
+      font-size: 13px; font-weight: 500; letter-spacing: 0.01em;
+      text-decoration: none; border-radius: 7px; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; background: transparent; color: var(--ink);
+      font-size: 13px; font-weight: 400;
+      text-decoration: none; border: 1px solid var(--border); border-radius: 7px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--ink-3); background: var(--surface); }
+
+    /* ── LOGO ANIMATION ─────────────────── */
+    @keyframes logo-glow {
+      0%, 100% { filter: drop-shadow(0 0 5px rgba(179,84,40,0.22)); }
+      50%       { filter: drop-shadow(0 0 16px rgba(179,84,40,0.55)); }
+    }
+    @keyframes stroke-flow {
+      0%   { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -800; }
+    }
+    .logo-animated { animation: logo-glow 4s ease-in-out infinite; }
+    .logo-animated path {
+      stroke-dasharray: 22 778;
+      animation: stroke-flow 3.5s linear infinite;
+    }
+
+    /* ── NAV ─────────────────── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 60px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background 0.35s, border-color 0.35s;
+    }
+    #nav.scrolled { background: rgba(248,245,240,0.94); border-color: var(--border); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+
+    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-brand-text { font-family: var(--serif); font-size: 18px; letter-spacing: -0.02em; color: var(--ink); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 13px; font-weight: 400; color: var(--ink-3);
+      text-decoration: none; letter-spacing: 0.01em; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      font-size: 13px; font-weight: 500; color: #fff; background: var(--accent);
+      text-decoration: none; padding: 8px 18px; border-radius: 6px; transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent-hover); }
+
+    /* ── HERO ─────────────────── */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: 72px 0 24px;
+    }
+    .hero-inner {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 72px;
+      align-items: center;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .hero-right {
+      background: var(--bg-warm);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 14px 5px 10px; border: 1px solid var(--border); border-radius: 999px;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--ink-3); margin-bottom: 12px;
+    }
+    .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .hero-icp {
+      font-size: 13px; font-weight: 400; color: var(--ink-4);
+      letter-spacing: 0.01em; margin-bottom: 20px;
+    }
+    .hero-icp strong { font-weight: 500; color: var(--ink-3); }
+    .hero-h1 {
+      font-family: var(--serif);
+      font-size: clamp(38px, 3.8vw, 64px); font-weight: 400;
+      line-height: 1.0; letter-spacing: -0.03em; color: var(--ink);
+      margin-bottom: 20px;
+    }
+    .hero-h1 em { font-style: italic; color: var(--ink-2); }
+    .hero-sub {
+      font-size: 16px; font-weight: 400; line-height: 1.7; color: var(--ink-3);
+      max-width: 420px; margin-bottom: 32px;
+    }
+    .hero-actions {
+      display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+    }
+
+    /* ── SYSTEM DIAGRAM ─────────────────── */
+    .sys-diagram {
+      display: flex; align-items: stretch; width: 100%;
+    }
+    .sys-side {
+      flex: 1; display: flex; flex-direction: column;
+      justify-content: center; gap: 9px;
+    }
+    .sys-side-l { align-items: flex-end; padding-right: 8px; }
+    .sys-side-r { align-items: flex-start; padding-left: 8px; }
+    .sys-side-label {
+      font-size: 9.5px; font-weight: 500;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      color: var(--ink-4); margin-bottom: 10px;
+      padding-bottom: 6px; border-bottom: 1px solid var(--border);
+    }
+    .sys-side-l .sys-side-label { text-align: right; }
+
+    .sys-row { display: flex; align-items: center; }
+    .sys-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px;
+      font-size: 11px; font-weight: 400; color: var(--ink-3);
+      background: var(--bg); white-space: nowrap;
+    }
+    .sys-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--ink-4); flex-shrink: 0; }
+    .sys-dot-out { background: var(--accent); opacity: 0.8; }
+
+    /* Connector — flexible width, no max so it fills naturally */
+    .sys-conn { display: flex; align-items: center; flex: 1; min-width: 24px; }
+    .sys-conn-line {
+      flex: 1; height: 1.5px; background: var(--border);
+      position: relative; overflow: hidden;
+    }
+    .sys-conn-line::after {
+      content: '';
+      position: absolute; top: -0.75px; left: -18px;
+      width: 16px; height: 2.5px;
+      background: var(--accent); border-radius: 2px;
+      opacity: 0;
+      animation: conn-flow 2.8s ease-in-out infinite;
+    }
+
+    /* Staggered — inputs (left → core) */
+    .sys-side-l .sys-row:nth-child(2) .sys-conn-line::after { animation-delay: 0s; }
+    .sys-side-l .sys-row:nth-child(3) .sys-conn-line::after { animation-delay: 0.7s; }
+    .sys-side-l .sys-row:nth-child(4) .sys-conn-line::after { animation-delay: 1.4s; }
+    .sys-side-l .sys-row:nth-child(5) .sys-conn-line::after { animation-delay: 2.1s; }
+    /* Staggered — outputs (core → right), slightly offset */
+    .sys-side-r .sys-row:nth-child(2) .sys-conn-line::after { animation-delay: 0.35s; }
+    .sys-side-r .sys-row:nth-child(3) .sys-conn-line::after { animation-delay: 1.05s; }
+    .sys-side-r .sys-row:nth-child(4) .sys-conn-line::after { animation-delay: 1.75s; }
+    .sys-side-r .sys-row:nth-child(5) .sys-conn-line::after { animation-delay: 2.45s; }
+
+    @keyframes conn-flow {
+      0%   { transform: translateX(0); opacity: 0; }
+      6%   { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateX(82px); opacity: 0; }
+    }
+
+    .sys-arr {
+      width: 5px; height: 5px; flex-shrink: 0;
+      border-right: 1.5px solid var(--accent);
+      border-top: 1.5px solid var(--accent);
+      transform: rotate(45deg); opacity: 0.5;
+    }
+
+    /* Core — the engine */
+    .sys-core {
+      flex-shrink: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px;
+      padding: 28px 20px;
+      border: 1.5px solid var(--accent);
+      border-radius: 14px;
+      background: rgba(179,84,40,0.032);
+      box-shadow: 0 0 0 5px rgba(179,84,40,0.08), 0 0 0 10px rgba(179,84,40,0.04), 0 4px 24px rgba(179,84,40,0.10);
+      position: relative;
+    }
+    .sys-core-label {
+      font-size: 9.5px; font-weight: 500;
+      letter-spacing: 0.10em; text-transform: uppercase; color: var(--ink-4);
+    }
+
+    /* Mobile diagram — simplified vertical stack */
+    .sys-mob {
+      display: none; flex-direction: column;
+      align-items: center; gap: 0; width: 100%;
+    }
+    .sys-mob-group {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      padding: 14px; border: 1px solid var(--border); border-radius: var(--r);
+      width: 100%; background: var(--bg);
+    }
+    .sys-mob-chip {
+      font-size: 11.5px; color: var(--ink-3);
+      padding: 4px 10px; border: 1px solid var(--border);
+      border-radius: 999px; background: var(--bg);
+    }
+    .sys-mob-chip-out { border-color: rgba(179,84,40,0.35); color: var(--ink-3); }
+    .sys-mob-arrow {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 2px; padding: 8px 0;
+    }
+    .sys-mob-arrow-line { width: 1.5px; height: 20px; background: var(--accent); opacity: 0.45; }
+    .sys-mob-arrow-tip {
+      width: 0; height: 0;
+      border-left: 4px solid transparent; border-right: 4px solid transparent;
+      border-top: 6px solid var(--accent); opacity: 0.45;
+    }
+    .sys-mob-core {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      padding: 20px 24px; border: 1.5px solid var(--accent);
+      border-radius: 12px; background: var(--bg); width: 100%;
+      box-shadow: 0 0 0 4px rgba(179,84,40,0.06);
+    }
+
+    /* ── TRUST BAR ─────────────────── */
+    .trust-section {
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 32px 0; background: var(--bg-warm);
+    }
+    .trust-inner {
+      display: flex; align-items: center; gap: 40px; flex-wrap: wrap;
+    }
+    .trust-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--ink-4);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .trust-logos { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
+    .trust-slot {
+      height: 28px; padding: 0 16px; border: 1px solid var(--border);
+      border-radius: 4px; background: var(--bg);
+      display: flex; align-items: center;
+      font-size: 12px; font-weight: 500; color: var(--ink-4);
+      letter-spacing: 0.03em; white-space: nowrap;
+    }
+
+    /* ── PROBLEM ─────────────────── */
+    .problem-section { padding: var(--section-v) 0; }
+    .problem-intro { max-width: 620px; margin-bottom: 60px; }
+    .problem-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border); border-radius: var(--r); overflow: hidden;
+    }
+    .problem-card {
+      padding: 40px 36px; background: var(--bg);
+      border-right: 1px solid var(--border); transition: background 0.25s;
+    }
+    .problem-card:last-child { border-right: none; }
+    .problem-card:hover { background: var(--bg-warm); }
+    .problem-icon { width: 48px; height: 48px; color: var(--ink-3); margin-bottom: 24px; display: block; }
+    .problem-card h3 {
+      font-family: var(--serif); font-size: 21px; font-weight: 400;
+      letter-spacing: -0.015em; color: var(--ink); margin-bottom: 12px; line-height: 1.2;
+    }
+    .problem-card p { font-size: 14px; line-height: 1.75; color: var(--ink-3); }
+
+    /* ── PROCESS NARRATIVE ─────────────────── */
+    .process-section { padding: var(--section-v) 0; }
+    .process-intro { max-width: 520px; margin-bottom: 80px; }
+
+    .process-flow {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 0; position: relative;
+    }
+    /* Connecting line through phase markers */
+    .process-flow::before {
+      content: ''; position: absolute;
+      top: 19px; left: 19px; right: 19px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--border) 15%, var(--border) 85%, transparent);
+    }
+
+    .process-phase { padding-right: 48px; }
+    .process-phase:last-child { padding-right: 0; }
+
+    .process-node {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 1; margin-bottom: 20px;
+    }
+    .process-phase:nth-child(2) .process-node {
+      border-color: var(--accent); color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(179,84,40,0.08);
+    }
+
+    .process-phase-name {
+      font-family: var(--serif); font-size: 22px; font-weight: 400;
+      letter-spacing: -0.015em; color: var(--ink);
+      margin-bottom: 14px; line-height: 1.2;
+    }
+    .process-phase-text { font-size: 14.5px; line-height: 1.8; color: var(--ink-3); }
+
+    @media (max-width: 768px) {
+      .process-flow { grid-template-columns: 1fr; gap: 0; }
+      .process-flow::before { display: none; }
+      .process-phase {
+        padding-right: 0; padding-left: 56px; position: relative;
+        padding-bottom: 40px;
+      }
+      .process-phase:last-child { padding-bottom: 0; }
+      .process-phase::before {
+        content: ''; position: absolute;
+        left: 19px; top: 38px; bottom: 0; width: 1px;
+        background: var(--border);
+      }
+      .process-phase:last-child::before { display: none; }
+      .process-node { position: absolute; left: 0; top: 0; margin-bottom: 0; }
+    }
+
+    /* ── SYSTEM (replaces capabilities + process) ─────────────────── */
+    .system-section {
+      padding: var(--section-v) 0;
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .system-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 48px; margin-bottom: 56px;
+    }
+    .system-table { width: 100%; }
+    .system-row {
+      display: grid; grid-template-columns: 56px 1fr 1fr;
+      gap: 0 32px; padding: 28px 0;
+      border-top: 1px solid var(--border);
+      align-items: start;
+      transition: background 0.18s;
+      border-radius: 4px;
+    }
+    .system-row:hover { background: rgba(179,84,40,0.025); }
+    .system-row:first-child { border-top: none; }
+    .system-row:last-child { border-bottom: 1px solid var(--border); }
+
+    .system-num {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.10em;
+      color: var(--accent); padding-top: 4px; opacity: 0.8;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+    }
+    .system-name {
+      font-family: var(--serif); font-size: 21px; font-weight: 400;
+      letter-spacing: -0.015em; color: var(--ink);
+      margin-bottom: 8px; line-height: 1.2;
+    }
+    .system-desc { font-size: 13.5px; line-height: 1.7; color: var(--ink-3); }
+    .system-outcome {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12px; color: var(--ink-3);
+      padding: 6px 14px; border: 1px solid var(--border);
+      border-radius: 999px; background: var(--bg); white-space: nowrap;
+      margin-top: 4px; align-self: start;
+    }
+    .system-outcome-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: 0.7; flex-shrink: 0; }
+
+    /* ── TRUST + OUTCOMES ─────────────────── */
+    .outcomes-section { padding: var(--section-v) 0; }
+    .outcomes-header { max-width: 560px; margin-bottom: 56px; }
+    .outcomes-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .outcome-card {
+      padding: 32px 28px;
+      border: 1px solid var(--border); border-radius: var(--r);
+      background: var(--bg);
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+    .outcome-card:hover {
+      border-color: rgba(179,84,40,0.28);
+      box-shadow: 0 2px 20px rgba(179,84,40,0.07);
+      transform: translateY(-2px);
+    }
+    .outcome-industry {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.10em;
+      text-transform: uppercase; color: var(--accent); opacity: 0.8; margin-bottom: 20px;
+    }
+    .outcome-field {
+      padding-bottom: 12px; margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .outcome-field:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
+    .outcome-field-label {
+      display: block; font-size: 9.5px; font-weight: 600;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      color: var(--ink-4); margin-bottom: 4px;
+    }
+    .outcome-field-value { font-size: 13px; line-height: 1.65; color: var(--ink-2); }
+    .outcome-field--recovered .outcome-field-value { color: var(--ink); font-weight: 500; }
+
+    .reliability-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0; margin-top: 64px;
+      border: 1px solid var(--border); border-radius: var(--r); overflow: hidden;
+    }
+    .reliability-item {
+      padding: 36px 32px; background: var(--bg-warm);
+      border-right: 1px solid var(--border);
+    }
+    .reliability-item:last-child { border-right: none; }
+    .reliability-q {
+      font-size: 13px; font-weight: 500; color: var(--ink);
+      margin-bottom: 10px; line-height: 1.4;
+      padding-left: 12px; border-left: 2px solid rgba(179,84,40,0.22);
+    }
+    .reliability-a { font-size: 13px; line-height: 1.7; color: var(--ink-3); }
+
+    /* ── AUDIT DEFINITION + CTA ─────────────────── */
+    .cta-section {
+      background: var(--cta-bg); padding: 120px 48px;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: var(--accent); opacity: 0.5;
+    }
+    .cta-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+    }
+
+    /* Left: audit definition */
+    .cta-left .overline { color: rgba(248,245,240,0.3); }
+    .cta-left .overline::before { background: var(--accent); opacity: 0.6; }
+    .cta-left h2 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4vw, 52px); font-weight: 400;
+      letter-spacing: -0.025em; color: var(--bg);
+      line-height: 1.06; margin-bottom: 24px;
+    }
+    .cta-left h2 em { font-style: italic; color: rgba(248,245,240,0.6); }
+    .audit-def {
+      padding: 24px 28px;
+      border: 1px solid rgba(248,245,240,0.1); border-radius: var(--r);
+      background: rgba(248,245,240,0.04);
+      margin-bottom: 28px;
+    }
+    .audit-def-lead {
+      font-size: 15px; font-weight: 500; color: rgba(248,245,240,0.85);
+      line-height: 1.5; margin-bottom: 16px;
+    }
+    .audit-def-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .audit-def-list li {
+      display: flex; align-items: baseline; gap: 10px;
+      font-size: 13px; line-height: 1.6; color: rgba(248,245,240,0.5);
+    }
+    .audit-def-list li::before {
+      content: ''; width: 4px; height: 4px; border-radius: 50%;
+      background: var(--accent); opacity: 0.7; flex-shrink: 0; margin-top: 6px;
+    }
+
+    .audit-trust {
+      font-size: 12px; color: rgba(248,245,240,0.35);
+      letter-spacing: 0.02em; margin-top: 20px;
+    }
+
+    /* Right: form */
+    .cta-right { }
+    .form-label-top {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: rgba(248,245,240,0.3); margin-bottom: 24px;
+      display: block;
+    }
+    .audit-form { display: flex; flex-direction: column; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; color: rgba(248,245,240,0.4);
+    }
+    .form-field input,
+    .form-field select {
+      height: 44px; padding: 0 14px;
+      background: rgba(248,245,240,0.06);
+      border: 1px solid rgba(248,245,240,0.12);
+      border-radius: 7px; color: rgba(248,245,240,0.88);
+      font-family: var(--sans); font-size: 14px;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+    .form-field input::placeholder { color: rgba(248,245,240,0.25); }
+    .form-field input:focus,
+    .form-field select:focus {
+      outline: none; border-color: rgba(179,84,40,0.6);
+    }
+    .form-field select { cursor: pointer; }
+    .form-field select option { background: #1A1814; color: #F8F5F0; }
+
+    .btn-form {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 14px 24px;
+      background: var(--accent); color: #fff;
+      font-family: var(--sans); font-size: 14px; font-weight: 500;
+      border: none; border-radius: 7px; cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      margin-top: 4px;
+    }
+    .btn-form:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    .form-note {
+      font-size: 12px; color: rgba(248,245,240,0.28);
+      text-align: center; margin-top: 4px; line-height: 1.5;
+    }
+    .form-success {
+      padding: 32px; text-align: center;
+      border: 1px solid rgba(248,245,240,0.12); border-radius: var(--r);
+      color: rgba(248,245,240,0.7); font-size: 15px; line-height: 1.6;
+    }
+    .form-success strong { color: var(--bg); }
+
+    /* ── FOOTER ─────────────────── */
+    footer {
+      padding: 36px 48px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .footer-brand-text { font-family: var(--serif); font-size: 17px; letter-spacing: -0.02em; color: var(--ink); }
+    .footer-links { display: flex; gap: 28px; list-style: none; }
+    .footer-links a { font-size: 12px; color: var(--ink-4); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--ink); }
+    .footer-copy { font-size: 12px; color: var(--ink-4); }
+
+    /* ── SCROLL REVEAL ─────────────────── */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.08s; } .d2 { transition-delay: 0.16s; }
+    .d3 { transition-delay: 0.24s; } .d4 { transition-delay: 0.32s; }
+    .d5 { transition-delay: 0.40s; } .d6 { transition-delay: 0.48s; }
+
+    /* ── ILLUSTRATIONS ─────────────────── */
+
+    /* Hero operator */
+    .hero-illus-wrap {
+      display: flex; justify-content: flex-start; align-items: flex-end;
+      padding-bottom: 20px; margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-illus { width: 100%; max-width: 220px; height: auto; display: block; }
+
+    /* Hero path draw-in on load (new SVG: 24 children — 5 lines, 1 rect, paths at positions 7/12/15/18–24, ellipse at 17) */
+    .hero-illus path, .hero-illus ellipse, .hero-illus rect, .hero-illus line {
+      stroke-dasharray: 600; stroke-dashoffset: 600;
+    }
+    /* Lines + rect draw in immediately */
+    .hero-illus.draw line { animation: illus-draw 0.45s ease-out 0s forwards; }
+    .hero-illus.draw rect { animation: illus-draw 0.55s ease-out 0.04s forwards; }
+    /* All paths: base animation (delay overridden below) */
+    .hero-illus.draw path { animation: illus-draw 0.85s ease-out forwards; }
+    /* Map elements */
+    .hero-illus.draw path:nth-child(7)  { animation-delay: 0.10s; } /* flow path */
+    .hero-illus.draw path:nth-child(12) { animation-delay: 0.42s; } /* leak chevron */
+    .hero-illus.draw path:nth-child(15) { animation-delay: 0.50s; } /* annotation line */
+    /* Head drawn just before body */
+    .hero-illus.draw ellipse { animation: illus-draw 0.65s ease-out 0.54s forwards; }
+    /* Figure body, sequenced */
+    .hero-illus.draw path:nth-child(18) { animation-delay: 0.58s; } /* neck */
+    .hero-illus.draw path:nth-child(19) { animation-delay: 0.62s; } /* shoulders */
+    .hero-illus.draw path:nth-child(20) { animation-delay: 0.66s; } /* torso */
+    .hero-illus.draw path:nth-child(21) { animation-delay: 0.70s; } /* left arm */
+    .hero-illus.draw path:nth-child(22) { animation-delay: 0.74s; } /* right arm (pointing) */
+    .hero-illus.draw path:nth-child(23) { animation-delay: 0.78s; } /* left leg */
+    .hero-illus.draw path:nth-child(24) { animation-delay: 0.82s; } /* right leg */
+    @keyframes illus-draw { to { stroke-dashoffset: 0; } }
+
+    /* Scroll-reveal for illustrations */
+    .illus-reveal {
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .illus-reveal.in { opacity: 1; transform: none; }
+    .d1.illus-reveal { transition-delay: 0.1s; }
+    .d2.illus-reveal { transition-delay: 0.2s; }
+
+    /* System row icon */
+    .sys-icon { width: 22px; height: 22px; display: block; opacity: 0.58; flex-shrink: 0; }
+
+    /* Process phase illustrations — framed */
+    .process-illus-frame {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 64px; height: 64px; flex-shrink: 0;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px; margin-bottom: 22px;
+    }
+    .process-phase:nth-child(2) .process-illus-frame {
+      border-color: rgba(179,84,40,0.28); background: rgba(179,84,40,0.025);
+    }
+    .process-illus { width: 100%; height: 100%; display: block; }
+
+    /* CTA mountain illustration */
+    .cta-illus-wrap {
+      position: absolute; right: 0; bottom: 0;
+      width: 420px; height: 360px;
+      pointer-events: none; overflow: hidden;
+      opacity: 0; transition: opacity 1.4s ease 0.3s;
+    }
+    .cta-illus-wrap.in { opacity: 1; }
+    .cta-illus { width: 100%; height: 100%; }
+
+    /* ── RESPONSIVE ─────────────────── */
+    @media (max-width: 1024px) {
+      :root { --section-v: 96px; }
+      .container { padding: 0 36px; }
+      .hero-inner { padding: 0 36px; gap: 0 48px; }
+      .system-row { grid-template-columns: 48px 1fr 1fr; }
+      .cta-inner { grid-template-columns: 1fr; gap: 56px; }
+      .cta-left h2 { font-size: clamp(32px, 4vw, 48px); }
+      .outcomes-grid { grid-template-columns: 1fr 1fr; }
+      .outcomes-grid .outcome-card:nth-child(3) { display: none; }
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 48px 0; }
+      .hero-left { align-items: flex-start; }
+      .hero-sub { max-width: 100%; }
+      .hero-right { padding: 32px 20px; }
+    }
+
+    @media (max-width: 768px) {
+      :root { --section-v: 72px; }
+      #nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 80px 0 48px; }
+      .hero-inner { padding: 0 24px; }
+      .sys-diagram { display: none; }
+      .sys-mob { display: flex; }
+      .container { padding: 0 24px; }
+      .problem-grid { grid-template-columns: 1fr; }
+      .problem-card { border-right: none; border-bottom: 1px solid var(--border); }
+      .problem-card:last-child { border-bottom: none; }
+      .system-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .system-row { grid-template-columns: 40px 1fr; gap: 0 16px; }
+      .system-outcome { display: none; }
+      .outcomes-grid { grid-template-columns: 1fr; }
+      .outcomes-grid .outcome-card:nth-child(3) { display: block; }
+      .reliability-grid { grid-template-columns: 1fr; }
+      .reliability-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .reliability-item:last-child { border-bottom: none; }
+      .cta-section { padding: 72px 24px; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; align-items: flex-start; padding: 28px 24px; gap: 20px; }
+      .trust-inner { gap: 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; width: 100%; }
+      .btn-primary, .btn-ghost { justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .illus-reveal { opacity: 1; transform: none; transition: none; }
+      .cta-illus-wrap { opacity: 1; transition: none; }
+      .outcome-card { transition: none; }
+      .hero-illus path, .hero-illus ellipse, .hero-illus rect, .hero-illus line {
+        stroke-dasharray: unset; stroke-dashoffset: 0;
+        animation: none !important;
+      }
+      .logo-animated { animation: none; }
+      .logo-animated path { animation: none; stroke-dasharray: none; }
+      .sys-conn-line::after { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────── -->
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="nav-brand" aria-label="JemLabs home">
+    <svg width="44" height="27" viewBox="0 0 200 120" fill="none" aria-hidden="true">
+      <path d="M20 80 C20 40,60 40,60 80 C60 110,20 110,20 80
+               M60 80 C60 40,100 40,100 80 C100 110,60 110,60 80
+               M100 80 C100 40,140 40,140 80 C140 110,100 110,100 80"
+            stroke="#B35428" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="nav-brand-text">JemLabs</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#problem">Revenue Leaks</a></li>
+    <li><a href="#system">Operating Layer</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book a Revenue Leak Audit</a>
+</nav>
+
+
+<!-- ── HERO ──────────────────────────────── -->
+<header class="hero">
+  <div class="hero-inner">
+
+    <!-- Left: copy -->
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        AI Systems Agency
+      </div>
+      <p class="hero-icp">For <strong>service businesses, agencies &amp; SaaS companies</strong> doing <strong>$1M – $20M</strong> in annual revenue</p>
+      <h1 class="hero-h1">
+        Find the Leak.<br>
+        Build the System.<br>
+        <em>Recover the Revenue.</em>
+      </h1>
+      <p class="hero-sub">
+        You're losing leads in the follow-up gap and burning hours on work that should be automated.
+        We find the exact leaks — and build the AI systems that recover the revenue.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">
+          Book a Revenue Leak Audit
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2.5 7H11.5M11.5 7L8 3.5M11.5 7L8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#system" class="btn-ghost">See What We Build</a>
+      </div>
+    </div>
+
+    <!-- Right: system diagram panel -->
+    <div class="hero-right">
+
+      <!-- Operator illustration: analyst reviewing revenue map -->
+      <div class="hero-illus-wrap">
+        <svg class="hero-illus" viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Blueprint grid — very subtle -->
+          <line x1="72" y1="26" x2="192" y2="26" stroke="#1A1814" stroke-width="0.5" opacity="0.07"/>
+          <line x1="72" y1="44" x2="192" y2="44" stroke="#1A1814" stroke-width="0.5" opacity="0.07"/>
+          <line x1="72" y1="62" x2="192" y2="62" stroke="#1A1814" stroke-width="0.5" opacity="0.07"/>
+          <line x1="108" y1="13" x2="108" y2="73" stroke="#1A1814" stroke-width="0.5" opacity="0.07"/>
+          <line x1="150" y1="13" x2="150" y2="73" stroke="#1A1814" stroke-width="0.5" opacity="0.07"/>
+          <!-- Document / blueprint frame -->
+          <rect x="72" y="13" width="120" height="60" rx="3" stroke="#1A1814" stroke-width="0.8" opacity="0.18" stroke-dasharray="5 4"/>
+          <!-- Revenue flow path through the map -->
+          <path d="M80 44 C90 44 94 26 108 26 C122 26 126 44 138 44 L152 44" stroke="#1A1814" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 3" opacity="0.4"/>
+          <!-- Flow node dots — circles (no dasharray, appear immediately) -->
+          <circle cx="80" cy="44" r="2" fill="#1A1814" opacity="0.3"/>
+          <circle cx="108" cy="26" r="2" fill="#1A1814" opacity="0.3"/>
+          <circle cx="138" cy="44" r="2" fill="#1A1814" opacity="0.3"/>
+          <!-- Leak circle — accent, visible immediately -->
+          <circle cx="152" cy="44" r="5.5" stroke="#B35428" stroke-width="1.3" fill="none" opacity="0.72"/>
+          <!-- Leak chevron inside circle -->
+          <path d="M150 42 L152 44 L154 42" stroke="#B35428" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+          <!-- Drip drops below leak -->
+          <circle cx="152" cy="52.5" r="2" fill="#B35428" opacity="0.52"/>
+          <circle cx="151" cy="58.5" r="1.3" fill="#B35428" opacity="0.3"/>
+          <!-- Annotation callout line -->
+          <path d="M157 44 L169 37" stroke="#B35428" stroke-width="0.8" stroke-linecap="round" opacity="0.4"/>
+          <line x1="169" y1="37" x2="185" y2="37" stroke="#B35428" stroke-width="0.8" opacity="0.3"/>
+          <!-- Figure — head -->
+          <ellipse cx="28" cy="16" rx="7.5" ry="8" stroke="#1A1814" stroke-width="1.5"/>
+          <!-- Neck -->
+          <path d="M28 24 L28 30" stroke="#1A1814" stroke-width="1.3" stroke-linecap="round"/>
+          <!-- Shoulders -->
+          <path d="M13 30 C18 28 28 28 43 30" stroke="#1A1814" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Torso -->
+          <path d="M28 30 C27 38 26 44 25 52" stroke="#1A1814" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Left arm (resting) -->
+          <path d="M17 33 C13 42 11 51 13 59" stroke="#1A1814" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+          <!-- Right arm pointing at the map -->
+          <path d="M41 30 C53 31 63 37 70 43" stroke="#1A1814" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Legs -->
+          <path d="M23 52 C20 62 18 70 20 76" stroke="#1A1814" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+          <path d="M27 52 C28 62 30 70 30 76" stroke="#1A1814" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+      </div>
+
+      <!-- Desktop diagram -->
+      <div class="sys-diagram" aria-label="Business Inputs enter the JemLabs AI Operating System and produce Measurable Outcomes">
+        <div class="sys-side sys-side-l">
+          <div class="sys-side-label">Business Inputs</div>
+          <div class="sys-row">
+            <div class="sys-chip"><span class="sys-dot"></span>Missed leads</div>
+            <div class="sys-conn"><div class="sys-conn-line"></div><div class="sys-arr"></div></div>
+          </div>
+          <div class="sys-row">
+            <div class="sys-chip"><span class="sys-dot"></span>Wasted time</div>
+            <div class="sys-conn"><div class="sys-conn-line"></div><div class="sys-arr"></div></div>
+          </div>
+          <div class="sys-row">
+            <div class="sys-chip"><span class="sys-dot"></span>Dark pipelines</div>
+            <div class="sys-conn"><div class="sys-conn-line"></div><div class="sys-arr"></div></div>
+          </div>
+          <div class="sys-row">
+            <div class="sys-chip"><span class="sys-dot"></span>Manual work</div>
+            <div class="sys-conn"><div class="sys-conn-line"></div><div class="sys-arr"></div></div>
+          </div>
+        </div>
+
+        <div class="sys-core">
+          <svg class="logo-animated" width="100" height="60" viewBox="0 0 200 120" fill="none" aria-label="JemLabs AI Operating System">
+            <path d="M20 80 C20 40,60 40,60 80 C60 110,20 110,20 80
+                     M60 80 C60 40,100 40,100 80 C100 110,60 110,60 80
+                     M100 80 C100 40,140 40,140 80 C140 110,100 110,100 80"
+                  stroke="#B35428" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="sys-core-label">AI Operating System</span>
+        </div>
+
+        <div class="sys-side sys-side-r">
+          <div class="sys-side-label">Measurable Outcomes</div>
+          <div class="sys-row">
+            <div class="sys-conn"><div class="sys-conn-line"></div><div class="sys-arr"></div></div>
+            <div class="sys-chip"><span class="sys-dot sys-dot-out"></span>Revenue recovered</div>
+          </div>
+          <div class="sys-row">
+            <div class="sys-conn"><div class="sys-conn-line"></div><div class="sys-arr"></div></div>
+            <div class="sys-chip"><span class="sys-dot sys-dot-out"></span>Leads qualified</div>
+          </div>
+          <div class="sys-row">
+            <div class="sys-conn"><div class="sys-conn-line"></div><div class="sys-arr"></div></div>
+            <div class="sys-chip"><span class="sys-dot sys-dot-out"></span>Hours automated</div>
+          </div>
+          <div class="sys-row">
+            <div class="sys-conn"><div class="sys-conn-line"></div><div class="sys-arr"></div></div>
+            <div class="sys-chip"><span class="sys-dot sys-dot-out"></span>Pipeline visible</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile diagram -->
+      <div class="sys-mob" aria-label="System overview">
+        <div class="sys-mob-group">
+          <span class="sys-mob-chip">Missed leads</span>
+          <span class="sys-mob-chip">Wasted time</span>
+          <span class="sys-mob-chip">Dark pipelines</span>
+          <span class="sys-mob-chip">Manual work</span>
+        </div>
+        <div class="sys-mob-arrow">
+          <div class="sys-mob-arrow-line"></div>
+          <div class="sys-mob-arrow-tip"></div>
+        </div>
+        <div class="sys-mob-core">
+          <svg class="logo-animated" width="84" height="50" viewBox="0 0 200 120" fill="none" aria-hidden="true">
+            <path d="M20 80 C20 40,60 40,60 80 C60 110,20 110,20 80
+                     M60 80 C60 40,100 40,100 80 C100 110,60 110,60 80
+                     M100 80 C100 40,140 40,140 80 C140 110,100 110,100 80"
+                  stroke="#B35428" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="sys-core-label">AI Operating System</span>
+        </div>
+        <div class="sys-mob-arrow">
+          <div class="sys-mob-arrow-line"></div>
+          <div class="sys-mob-arrow-tip"></div>
+        </div>
+        <div class="sys-mob-group">
+          <span class="sys-mob-chip sys-mob-chip-out">Revenue recovered</span>
+          <span class="sys-mob-chip sys-mob-chip-out">Leads qualified</span>
+          <span class="sys-mob-chip sys-mob-chip-out">Hours automated</span>
+          <span class="sys-mob-chip sys-mob-chip-out">Pipeline visible</span>
+        </div>
+      </div>
+
+    </div><!-- /.hero-right -->
+  </div><!-- /.hero-inner -->
+</header>
+
+
+<!-- ── TRUST BAR ──────────────────────────────── -->
+<section class="trust-section" aria-label="Industries served">
+  <div class="container">
+    <div class="trust-inner">
+      <span class="trust-label">Built for</span>
+      <div class="trust-logos">
+        <span class="trust-slot">SaaS & Software</span>
+        <span class="trust-slot">Professional Services</span>
+        <span class="trust-slot">B2B Agencies</span>
+        <span class="trust-slot">Consulting Firms</span>
+        <span class="trust-slot">E-Commerce</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── PROBLEM ──────────────────────────────── -->
+<section id="problem" class="problem-section">
+  <div class="container">
+    <div class="problem-intro">
+      <p class="overline reveal">The Problem</p>
+      <h2 class="section-h2 section-h2--xl reveal d1">
+        Most businesses aren't losing leads.<br>
+        They're losing them <em>silently.</em>
+      </h2>
+      <p class="section-sub reveal d2">
+        Every missed follow-up, unqualified lead, and unmeasured pipeline
+        is revenue walking out the door. The gaps are predictable. We find them.
+      </p>
+    </div>
+
+    <div class="problem-grid">
+      <div class="problem-card reveal">
+        <svg class="problem-icon illus-reveal" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="10" y1="7" x2="38" y2="7" stroke="#1A1814" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="10" y1="41" x2="38" y2="41" stroke="#1A1814" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M10 7 C10 7 23.5 22 24 24 C24.5 26 10 41 10 41" stroke="#1A1814" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M38 7 C38 7 24.5 22 24 24 C23.5 26 38 41 38 41" stroke="#1A1814" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="24" cy="27" r="2" fill="#B35428" opacity="0.85"/>
+          <circle cx="23" cy="32" r="1.4" fill="#B35428" opacity="0.55"/>
+          <circle cx="25" cy="36.5" r="1" fill="#B35428" opacity="0.35"/>
+        </svg>
+        <h3>Time Leaking</h3>
+        <p>Repetitive tasks, manual data entry, and slow handoffs burn hours that compound into weeks. Your team is doing work a system should own.</p>
+      </div>
+      <div class="problem-card reveal d1">
+        <svg class="problem-icon illus-reveal d1" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M7 10 L41 10 L29 24 L29 38 L19 38 L19 24 Z" stroke="#1A1814" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="14" cy="7" r="2" stroke="#1A1814" stroke-width="1.2"/>
+          <circle cx="24" cy="6" r="2" stroke="#1A1814" stroke-width="1.2"/>
+          <circle cx="34" cy="7" r="2" stroke="#1A1814" stroke-width="1.2"/>
+          <circle cx="38" cy="19" r="2" stroke="#1A1814" stroke-width="1" stroke-dasharray="2 1" opacity="0.35"/>
+          <path d="M37 24 L41 28 M41 24 L37 28" stroke="#B35428" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3>Leads Going Dark</h3>
+        <p>Prospects enter your pipeline and disappear. No follow-up, no qualification, no routing. The lead was real — the system wasn't there to catch it.</p>
+      </div>
+      <div class="problem-card reveal d2">
+        <svg class="problem-icon illus-reveal d2" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M7 42 L7 8 M7 42 L42 42" stroke="#1A1814" stroke-width="1.5" stroke-linecap="round"/>
+          <rect x="11" y="28" width="8" height="14" stroke="#1A1814" stroke-width="1.2"/>
+          <rect x="22" y="18" width="8" height="24" stroke="#1A1814" stroke-width="1.2"/>
+          <rect x="33" y="14" width="8" height="28" stroke="#1A1814" stroke-width="1" stroke-dasharray="3 2" opacity="0.4"/>
+          <path d="M36 11 C36 8.5 39.5 8.5 39.5 11 C39.5 12.5 37 12.5 37 14 M37 16 L37 17" stroke="#B35428" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3>Revenue Unmeasured</h3>
+        <p>Without visibility into what's working, you can't fix what's leaking. Reports take hours. Decisions happen on gut. The data exists — it's just not connected.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+
+<!-- ── PROCESS NARRATIVE ──────────────────────────────── -->
+<section id="how-it-works" class="process-section">
+  <div class="container">
+
+    <div class="process-intro">
+      <p class="overline reveal">How It Works</p>
+      <h2 class="section-h2 reveal d1">From leak to system.</h2>
+      <p class="section-sub reveal d2">Three phases. Each one builds on the last.</p>
+    </div>
+
+    <div class="process-flow">
+
+      <div class="process-phase reveal">
+        <div class="process-node"></div>
+        <div class="process-illus-frame illus-reveal">
+          <svg class="process-illus" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="26" cy="26" r="14" stroke="#1A1814" stroke-width="1.5"/>
+            <circle cx="26" cy="26" r="7" stroke="#B35428" stroke-width="1.2" opacity="0.55"/>
+            <path d="M37 37 L52 52" stroke="#1A1814" stroke-width="2" stroke-linecap="round"/>
+            <path d="M22 26 L30 26 M26 22 L26 30" stroke="#B35428" stroke-width="1" stroke-linecap="round" opacity="0.42"/>
+          </svg>
+        </div>
+        <h3 class="process-phase-name">Find the Leak</h3>
+        <p class="process-phase-text">
+          We start with a revenue audit — mapping exactly where your business is losing leads, time, and money.
+          We look at your pipeline, your tools, your current operations. No guesswork. We follow the data to the specific gap that's costing you most.
+        </p>
+      </div>
+
+      <div class="process-phase reveal d1">
+        <div class="process-node"></div>
+        <div class="process-illus-frame illus-reveal d1">
+          <svg class="process-illus" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="4" y="22" width="14" height="20" rx="3" stroke="#1A1814" stroke-width="1.5"/>
+            <rect x="25" y="16" width="14" height="32" rx="3" stroke="#1A1814" stroke-width="1.5"/>
+            <rect x="46" y="22" width="14" height="20" rx="3" stroke="#B35428" stroke-width="1.5"/>
+            <path d="M18 32 L25 32" stroke="#1A1814" stroke-width="1" stroke-dasharray="2 2" opacity="0.45"/>
+            <path d="M39 32 L46 32" stroke="#B35428" stroke-width="1" stroke-dasharray="2 2" opacity="0.55"/>
+            <path d="M43 29 L46 32 L43 35" stroke="#B35428" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.6"/>
+          </svg>
+        </div>
+        <h3 class="process-phase-name">Build the System</h3>
+        <p class="process-phase-text">
+          We design and deploy the AI operating layer that closes that specific gap. Built to your exact tools and stack — not a template dropped on top.
+          Deployed incrementally, one system at a time, without disrupting what's already working.
+        </p>
+      </div>
+
+      <div class="process-phase reveal d2">
+        <div class="process-node"></div>
+        <div class="process-illus-frame illus-reveal d2">
+          <svg class="process-illus" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M10 54 L10 12 M10 54 L54 54" stroke="#1A1814" stroke-width="1.5" stroke-linecap="round"/>
+            <rect x="14" y="40" width="9" height="14" stroke="#1A1814" stroke-width="1.2"/>
+            <rect x="27" y="30" width="9" height="24" stroke="#1A1814" stroke-width="1.2"/>
+            <rect x="40" y="20" width="9" height="34" stroke="#1A1814" stroke-width="1.2"/>
+            <path d="M50 10 L50 18 M47 13 L50 10 L53 13" stroke="#B35428" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="process-phase-name">Recover the Revenue</h3>
+        <p class="process-phase-text">
+          Revenue stops leaking. Hours stop burning. Leads move forward automatically,
+          follow-ups happen without prompting, and you have full visibility into all of it.
+          The system runs on its own — and improves over time.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+
+<!-- ── SYSTEM ──────────────────────────────── -->
+<section id="system" class="system-section">
+  <div class="container">
+    <div class="system-header">
+      <div>
+        <p class="overline reveal">What We Build</p>
+        <h2 class="section-h2 reveal d1">Six systems.<br><em>One operating layer.</em></h2>
+      </div>
+      <p class="section-sub reveal d2" style="margin-top:0;">
+        Each system targets a specific leak. Together they form the AI operating layer
+        that runs between your team and your revenue.
+      </p>
+    </div>
+
+    <div class="system-table">
+      <div class="system-row reveal">
+        <div class="system-num">01
+          <svg class="sys-icon illus-reveal" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <path d="M18 11 C18 7.13 14.87 4 11 4 C7.13 4 4 7.13 4 11 C4 14.87 7.13 18 11 18" stroke="#1A1814" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M8 18 L11 18 L11 15" stroke="#1A1814" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="system-name">Lead Recovery</div>
+          <div class="system-desc">Identifies leads that entered your pipeline and went cold. Re-engages them automatically before they find a competitor.</div>
+        </div>
+        <div><span class="system-outcome"><span class="system-outcome-dot"></span>Recovered pipeline revenue</span></div>
+      </div>
+      <div class="system-row reveal d1">
+        <div class="system-num">02
+          <svg class="sys-icon illus-reveal d1" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5" stroke="#1A1814" stroke-width="1.2"/>
+            <path d="M11 8 L11 11 L14 13" stroke="#1A1814" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 16.5 L19 16.5 M17.5 15 L19 16.5 L17.5 18" stroke="#1A1814" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="system-name">Automated Follow-Up</div>
+          <div class="system-desc">Multi-step sequences that run without human input — the right message, to the right prospect, at the right time.</div>
+        </div>
+        <div><span class="system-outcome"><span class="system-outcome-dot"></span>Consistent nurture, zero effort</span></div>
+      </div>
+      <div class="system-row reveal d2">
+        <div class="system-num">03
+          <svg class="sys-icon illus-reveal d2" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <path d="M3 5 L19 5 L14 11 L14 18 L8 18 L8 11 Z" stroke="#1A1814" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="system-name">Lead Qualification</div>
+          <div class="system-desc">AI that scores and segments every inbound lead. Your team only speaks with people who are ready and fit.</div>
+        </div>
+        <div><span class="system-outcome"><span class="system-outcome-dot"></span>Qualified calls only</span></div>
+      </div>
+      <div class="system-row reveal">
+        <div class="system-num">04
+          <svg class="sys-icon illus-reveal" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <rect x="3" y="5" width="16" height="14" rx="2" stroke="#1A1814" stroke-width="1.2"/>
+            <path d="M3 9 L19 9" stroke="#1A1814" stroke-width="1.2"/>
+            <path d="M7 3 L7 7 M15 3 L15 7" stroke="#1A1814" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M8 14.5 L10.5 17 L14 12.5" stroke="#1A1814" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="system-name">Appointment Scheduling</div>
+          <div class="system-desc">Books meetings 24/7 without a coordinator. Qualifies, routes, and schedules in a single exchange.</div>
+        </div>
+        <div><span class="system-outcome"><span class="system-outcome-dot"></span>No scheduling overhead</span></div>
+      </div>
+      <div class="system-row reveal d1">
+        <div class="system-num">05
+          <svg class="sys-icon illus-reveal d1" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <path d="M5 3 L14 3 L19 8 L19 20 L5 20 Z" stroke="#1A1814" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M14 3 L14 8 L19 8" stroke="#1A1814" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M7 14.5 L10 11.5 L13 13 L16 10.5" stroke="#1A1814" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="system-name">Report Generation</div>
+          <div class="system-desc">Operational dashboards and pipeline reports built automatically from your existing data. No manual compilation.</div>
+        </div>
+        <div><span class="system-outcome"><span class="system-outcome-dot"></span>Full visibility, zero prep time</span></div>
+      </div>
+      <div class="system-row reveal d2">
+        <div class="system-num">06
+          <svg class="sys-icon illus-reveal d2" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <circle cx="4" cy="11" r="2" stroke="#1A1814" stroke-width="1.2"/>
+            <circle cx="18" cy="6" r="2" stroke="#1A1814" stroke-width="1.2"/>
+            <circle cx="18" cy="16" r="2" stroke="#1A1814" stroke-width="1.2"/>
+            <path d="M6 10.2 L16 6.6" stroke="#1A1814" stroke-width="1" stroke-linecap="round"/>
+            <path d="M6 11.8 L16 15.4" stroke="#1A1814" stroke-width="1" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="system-name">Workflow Routing</div>
+          <div class="system-desc">Work reaches the right person instantly — no bottlenecks, no missed assignments, no manual triage.</div>
+        </div>
+        <div><span class="system-outcome"><span class="system-outcome-dot"></span>Zero routing delay</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+
+<!-- ── OUTCOMES + RELIABILITY ──────────────────────────────── -->
+<section class="outcomes-section">
+  <div class="container">
+
+    <div class="outcomes-header">
+      <p class="overline reveal">Real Scenarios</p>
+      <h2 class="section-h2 reveal d1">What businesses recover<br><em>after the system goes live.</em></h2>
+    </div>
+
+    <div class="outcomes-grid">
+      <div class="outcome-card reveal">
+        <div class="outcome-industry">B2B SaaS</div>
+        <div class="outcome-field">
+          <span class="outcome-field-label">Leak</span>
+          <span class="outcome-field-value">40% of trial signups going cold in the first 48 hours — no follow-up, no onboarding trigger in place.</span>
+        </div>
+        <div class="outcome-field">
+          <span class="outcome-field-label">System deployed</span>
+          <span class="outcome-field-value">Automated onboarding sequence triggered at signup, with timed follow-up requiring no manual input.</span>
+        </div>
+        <div class="outcome-field outcome-field--recovered">
+          <span class="outcome-field-label">Recovered</span>
+          <span class="outcome-field-value">Follow-up now runs within 15 minutes of every signup. Trial conversion rate improved within the first two weeks.</span>
+        </div>
+      </div>
+      <div class="outcome-card reveal d1">
+        <div class="outcome-industry">Professional Services</div>
+        <div class="outcome-field">
+          <span class="outcome-field-label">Leak</span>
+          <span class="outcome-field-value">6 hours per week lost manually routing inbound enquiries and writing qualification notes.</span>
+        </div>
+        <div class="outcome-field">
+          <span class="outcome-field-label">System deployed</span>
+          <span class="outcome-field-value">AI qualification layer that scores and routes every inbound before a human sees it.</span>
+        </div>
+        <div class="outcome-field outcome-field--recovered">
+          <span class="outcome-field-label">Recovered</span>
+          <span class="outcome-field-value">6 hours per week recovered. Every enquiry reaches the right person within minutes, fully qualified.</span>
+        </div>
+      </div>
+      <div class="outcome-card reveal d2">
+        <div class="outcome-industry">Agency</div>
+        <div class="outcome-field">
+          <span class="outcome-field-label">Leak</span>
+          <span class="outcome-field-value">No visibility into which proposals were going cold — issues only surfaced after clients had already moved on.</span>
+        </div>
+        <div class="outcome-field">
+          <span class="outcome-field-label">System deployed</span>
+          <span class="outcome-field-value">Proposal tracking and automated follow-up sequence deployed across all active deals.</span>
+        </div>
+        <div class="outcome-field outcome-field--recovered">
+          <span class="outcome-field-label">Recovered</span>
+          <span class="outcome-field-value">Pipeline visibility went from zero to real-time. Cold deals re-engaged before they were lost.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reliability-grid">
+      <div class="reliability-item reveal">
+        <div class="reliability-q">Will this break what's already working?</div>
+        <div class="reliability-a">We build alongside your existing tools — no migration, no downtime. Systems are deployed incrementally, one layer at a time.</div>
+      </div>
+      <div class="reliability-item reveal d1">
+        <div class="reliability-q">How do I know it'll actually work for my business?</div>
+        <div class="reliability-a">Every engagement starts with an audit. We don't build anything until we've identified a specific, measurable gap with a clear recovery path.</div>
+      </div>
+      <div class="reliability-item reveal d2">
+        <div class="reliability-q">What if my setup is unusual?</div>
+        <div class="reliability-a">The systems are built to your exact operations — not deployed from a template. If there's no gap worth fixing, we'll tell you that in the audit.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ── CTA + FORM ──────────────────────────────── -->
+<section id="contact" class="cta-section">
+
+  <!-- Mountain / summit illustration -->
+  <div class="cta-illus-wrap" aria-hidden="true">
+    <svg class="cta-illus" viewBox="0 0 420 360" fill="none">
+      <!-- Distant range — background layer -->
+      <path d="M0 280 L80 180 L160 240 L240 150 L320 210 L420 155 L420 360 L0 360 Z"
+            stroke="rgba(248,245,240,0.10)" stroke-width="1" fill="rgba(248,245,240,0.04)"/>
+      <!-- Mid ridge -->
+      <path d="M0 320 L100 230 L200 290 L300 210 L420 260"
+            stroke="rgba(248,245,240,0.08)" stroke-width="1" fill="none"/>
+      <!-- Main mountain — primary silhouette -->
+      <path d="M70 360 L210 68 L350 360"
+            stroke="rgba(248,245,240,0.30)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Left slope detail line -->
+      <path d="M70 360 L160 200"
+            stroke="rgba(248,245,240,0.12)" stroke-width="1" stroke-linecap="round"/>
+      <!-- Right slope detail line -->
+      <path d="M350 360 L260 200"
+            stroke="rgba(248,245,240,0.12)" stroke-width="1" stroke-linecap="round"/>
+      <!-- Winding path up the mountain -->
+      <path d="M155 340 C152 312 165 294 162 268 C159 242 178 228 180 200 C182 172 196 148 208 80"
+            stroke="rgba(248,245,240,0.45)" stroke-width="1.2" stroke-dasharray="5 6" stroke-linecap="round"/>
+      <!-- Waypoints on the path -->
+      <circle cx="162" cy="268" r="3.5" stroke="rgba(248,245,240,0.50)" stroke-width="1.2" fill="none"/>
+      <circle cx="180" cy="200" r="3.5" stroke="rgba(248,245,240,0.50)" stroke-width="1.2" fill="none"/>
+      <!-- Summit — accent mark -->
+      <circle cx="210" cy="68" r="5.5" fill="#B35428" opacity="0.85"/>
+      <!-- Summit flag / chevron -->
+      <path d="M207 65 L210 68 L213 65" stroke="#B35428" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+      <!-- Summit glow ring -->
+      <circle cx="210" cy="68" r="10" stroke="#B35428" stroke-width="0.8" opacity="0.22" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="container">
+    <div class="cta-inner">
+
+      <div class="cta-left">
+        <p class="overline reveal">Get Started</p>
+        <h2 class="reveal d1">Start with a<br><em>revenue leak audit.</em></h2>
+
+        <div class="audit-def reveal d2">
+          <p class="audit-def-lead">A focused 30-minute working session where we map the leaks in your follow-up, pipeline, tools, and operations — then show you the highest-ROI systems to fix first.</p>
+          <ul class="audit-def-list">
+            <li>Practical, not theoretical — we work through your actual operations</li>
+            <li>No commitment required before or after the session</li>
+            <li>You leave with a clear picture of what's leaking and what to fix first</li>
+            <li>Written gap analysis delivered within 24 hours</li>
+          </ul>
+        </div>
+        <p class="audit-trust reveal d3">Used by operators running real businesses.</p>
+      </div>
+
+      <div class="cta-right reveal d2">
+        <span class="form-label-top">Book your session</span>
+        <form class="audit-form" id="auditForm" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="f-name">Name</label>
+              <input type="text" id="f-name" name="name" placeholder="Your name" required>
+            </div>
+            <div class="form-field">
+              <label for="f-email">Work email</label>
+              <input type="email" id="f-email" name="email" placeholder="you@company.com" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="f-company">Company</label>
+              <input type="text" id="f-company" name="company" placeholder="Company name" required>
+            </div>
+            <div class="form-field">
+              <label for="f-revenue">Annual revenue</label>
+              <select id="f-revenue" name="revenue" required>
+                <option value="" disabled selected>Select range</option>
+                <option value="under-500k">Under $500k</option>
+                <option value="500k-2m">$500k – $2M</option>
+                <option value="2m-10m">$2M – $10M</option>
+                <option value="10m-plus">$10M+</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-form">
+            Book My Revenue Leak Audit
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2.5 7H11.5M11.5 7L8 3.5M11.5 7L8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <p class="form-note">We'll reach out within one business day to confirm your session.</p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ── FOOTER ──────────────────────────────── -->
+<footer>
+  <a href="/" class="footer-brand" aria-label="JemLabs home">
+    <svg width="34" height="21" viewBox="0 0 200 120" fill="none" aria-hidden="true">
+      <path d="M20 80 C20 40,60 40,60 80 C60 110,20 110,20 80
+               M60 80 C60 40,100 40,100 80 C100 110,60 110,60 80
+               M100 80 C100 40,140 40,140 80 C140 110,100 110,100 80"
+            stroke="#B35428" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="footer-brand-text">JemLabs</span>
+  </a>
+  <ul class="footer-links">
+    <li><a href="#system">Services</a></li>
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <span class="footer-copy">© 2025 JemLabs</span>
+</footer>
+
+
+<!-- ── JS ──────────────────────────────── -->
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 16);
+  }, { passive: true });
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.07, rootMargin: '0px 0px -24px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  document.querySelectorAll('.illus-reveal').forEach(el => io.observe(el));
+
+  // CTA mountain
+  const ctaIllus = document.querySelector('.cta-illus-wrap');
+  if (ctaIllus) io.observe(ctaIllus);
+
+  // Hero operator draw-in on load
+  const heroIllus = document.querySelector('.hero-illus');
+  if (heroIllus) {
+    requestAnimationFrame(() => {
+      setTimeout(() => heroIllus.classList.add('draw'), 200);
+    });
+  }
+
+  // Form submit
+  document.getElementById('auditForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('f-name').value.trim();
+    if (!name) return;
+    this.innerHTML = `<div class="form-success">
+      <strong>Booked, ${name}.</strong><br>
+      We'll review your details and reach out within one business day to confirm your session.
+    </div>`;
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "core": {
+    "background": {
+      "value": "#ffffff",
+      "role": "background"
+    },
+    "text-primary": {
+      "value": "#000000",
+      "role": "text-primary"
+    },
+    "border": {
+      "value": "#333333",
+      "role": "border"
+    },
+    "text-muted": {
+      "value": "#999999",
+      "role": "text-muted"
+    },
+    "accent": {
+      "value": "#7542ff",
+      "role": "accent",
+      "name": "primary"
+    },
+    "surface": {
+      "value": "#42474c",
+      "role": "surface",
+      "name": "on-surface-subtle"
+    }
+  },
+  "status": {},
+  "extended": {
+    "color-dddddd": {
+      "value": "#dddddd",
+      "role": "unknown"
+    },
+    "color-3898ec": {
+      "value": "#3898ec",
+      "role": "info"
+    },
+    "color-222222": {
+      "value": "#222222",
+      "role": "unknown"
+    },
+    "color-15181b": {
+      "value": "#15181b",
+      "role": "unknown"
+    },
+    "color-eeeeee": {
+      "value": "#eeeeee",
+      "role": "unknown"
+    },
+    "color-758696": {
+      "value": "#758696",
+      "role": "unknown"
+    },
+    "color-5d6c7b": {
+      "value": "#5d6c7b",
+      "role": "unknown"
+    },
+    "color-c8c8c8": {
+      "value": "#c8c8c8",
+      "role": "unknown"
+    },
+    "color-46289a": {
+      "value": "#46289a",
+      "role": "unknown"
+    },
+    "color-7ed8ff": {
+      "value": "#7ed8ff",
+      "role": "unknown"
+    },
+    "color-29292e": {
+      "value": "#29292e",
+      "role": "unknown"
+    },
+    "color-0082f3": {
+      "value": "#0082f3",
+      "role": "unknown"
+    },
+    "color-8d8d8d": {
+      "value": "#8d8d8d",
+      "role": "unknown"
+    }
+  },
+  "meta": {
+    "theme": "light",
+    "extracted": "2026-04-30"
+  }
+}

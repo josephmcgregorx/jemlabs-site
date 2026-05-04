@@ -1,0 +1,83 @@
+{
+  "families": [
+    "GT-Planar",
+    "ABCReproMono"
+  ],
+  "scale": {
+    "heading-1": {
+      "fontFamily": "GT-Planar",
+      "fontSize": "18.8rem",
+      "fontWeight": "700",
+      "lineHeight": null,
+      "source": "css"
+    },
+    "heading-2": {
+      "fontFamily": "GT-Planar",
+      "fontSize": "16.2rem",
+      "fontWeight": "700",
+      "lineHeight": null,
+      "source": "css"
+    },
+    "heading-3": {
+      "fontFamily": "GT-Planar",
+      "fontSize": "10rem",
+      "fontWeight": "700",
+      "lineHeight": null,
+      "source": "css"
+    },
+    "body": {
+      "fontFamily": "ABCReproMono",
+      "fontSize": "1.1rem",
+      "fontWeight": "400",
+      "lineHeight": null,
+      "source": "css"
+    },
+    "caption": {
+      "fontFamily": "ABCReproMono",
+      "fontSize": "1.2rem",
+      "fontWeight": "400",
+      "lineHeight": null,
+      "source": "css"
+    },
+    "code": {
+      "fontFamily": "ABCReproMono",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": null,
+      "source": "css"
+    }
+  },
+  "fontFaces": [
+    {
+      "family": "GT-Planar",
+      "src": "https://shelby.ashfall.studio/_nuxt/GT-Planar-Bold.Bw1Biy0W.woff2",
+      "format": "woff2",
+      "weight": "700"
+    },
+    {
+      "family": "ABCReproMono",
+      "src": "https://shelby.ashfall.studio/_nuxt/ABCReproMono-Medium.CWbNLjpk.woff2",
+      "format": "woff2",
+      "weight": "500"
+    },
+    {
+      "family": "GT-Planar",
+      "src": "https://shelby.ashfall.studio/_nuxt/GT-Planar-Medium.Bt9UBZ2W.woff2",
+      "format": "woff2",
+      "weight": "500"
+    },
+    {
+      "family": "GT-Planar",
+      "src": "https://shelby.ashfall.studio/_nuxt/GT-Planar-Light.8dsaK9tl.woff2",
+      "format": "woff2",
+      "weight": "300"
+    }
+  ],
+  "rules": {
+    "maxSizesPerScreen": 4,
+    "headingWeightRange": "600-700",
+    "bodyWeight": 400,
+    "lineHeightBody": 1.5,
+    "lineHeightHeading": 1.2
+  }
+}
